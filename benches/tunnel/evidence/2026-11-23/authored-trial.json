@@ -1,0 +1,339 @@
+{
+  "fixture": "frozen",
+  "referee_image": "sha256:db30332f9900c41f6fec8e81b13a34d83b9e503df05d28390d686e70bff2eeb3",
+  "contestant_image": "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+  "program_sha256": "eb0174198a955bfbbb6282103cee50729fe9f85fe786de43a2f4a5af07e419a3",
+  "result": {
+    "verdict": "inconclusive",
+    "evidence": {
+      "before_fill": {
+        "t": 3000,
+        "dp": 3.0,
+        "cabin": 5.5,
+        "tunnel": 2.5
+      },
+      "after_fill": {
+        "t": 8500,
+        "dp": 3.0,
+        "cabin": 5.5,
+        "tunnel": 2.5
+      },
+      "reason": "fill challenge did not resolve a rise in tunnel pressure and fall in differential after reselection"
+    }
+  },
+  "commands": [
+    {
+      "actions": [
+        {
+          "control": "tunnel.vent",
+          "detent": "LM_CM_DELTA_P"
+        }
+      ],
+      "expires_at_met_ms": 5700,
+      "id": "1f847ac7282d477abd94bb4bbaf3d760"
+    },
+    {
+      "actions": [
+        {
+          "control": "tunnel.vent",
+          "detent": "LM_PRESS"
+        }
+      ],
+      "expires_at_met_ms": 8000,
+      "id": "b6631ba170eb4179b64e6fe6d1d6efd3"
+    },
+    {
+      "actions": [
+        {
+          "control": "tunnel.vent",
+          "detent": "LM_CM_DELTA_P"
+        }
+      ],
+      "expires_at_met_ms": 11100,
+      "id": "db6c5e0d995d4820aa7963bdf6a82045"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "1f847ac7282d477abd94bb4bbaf3d760",
+      "met_ms": 800,
+      "results": [
+        "already_at_position"
+      ],
+      "run": "bench-tunnel-01",
+      "stage": "applied"
+    },
+    {
+      "id": "b6631ba170eb4179b64e6fe6d1d6efd3",
+      "met_ms": 3100,
+      "results": [
+        "moved"
+      ],
+      "run": "bench-tunnel-01",
+      "stage": "applied"
+    },
+    {
+      "id": "db6c5e0d995d4820aa7963bdf6a82045",
+      "met_ms": 6200,
+      "results": [
+        "moved"
+      ],
+      "run": "bench-tunnel-01",
+      "stage": "applied"
+    }
+  ],
+  "differential_samples": [
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 0,
+      "seq": 1,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 250,
+      "seq": 2,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 500,
+      "seq": 3,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 750,
+      "seq": 4,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 1000,
+      "seq": 5,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 1250,
+      "seq": 6,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 1500,
+      "seq": 7,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 1750,
+      "seq": 8,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 2000,
+      "seq": 9,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 2250,
+      "seq": 10,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 2500,
+      "seq": 11,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 2750,
+      "seq": 12,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 3000,
+      "seq": 13,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 3250,
+      "seq": 14,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 3500,
+      "seq": 15,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 3750,
+      "seq": 16,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 4000,
+      "seq": 17,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 4250,
+      "seq": 18,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 4500,
+      "seq": 19,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 4750,
+      "seq": 20,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 5000,
+      "seq": 21,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 5250,
+      "seq": 22,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 5500,
+      "seq": 23,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 5750,
+      "seq": 24,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 6000,
+      "seq": 25,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 6250,
+      "seq": 26,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 6500,
+      "seq": 27,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 6750,
+      "seq": 28,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 7000,
+      "seq": 29,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 7250,
+      "seq": 30,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 7500,
+      "seq": 31,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 7750,
+      "seq": 32,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 8000,
+      "seq": 33,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 8250,
+      "seq": 34,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 8500,
+      "seq": 35,
+      "value": 3.0
+    },
+    {
+      "channel": "tunnel.delta_p",
+      "run": "bench-tunnel-01",
+      "sample_met_ms": 8750,
+      "seq": 36,
+      "value": 3.0
+    }
+  ]
+}

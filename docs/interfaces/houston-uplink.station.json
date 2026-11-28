@@ -1,0 +1,24 @@
+{
+  "interface_revision": "houston-udl-bench.1",
+  "run": "bench-columbia-load-01",
+  "catalog": {
+    "location": "houston.control",
+    "profile": "Ground equipment for a CSM state-vector load and air-to-ground voice",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "encoder.append": {"kind": "encoder_keys", "symbols": ["VERB", "NOUN", "ENTR", "CLR", "PLUS", "MINUS", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], "max_symbols": 32, "buffer_capacity": 512, "at": "ground load editor"},
+      "encoder.clear": {"kind": "button", "at": "ground load editor"},
+      "encoder.send": {"kind": "button", "at": "ground transmitter interface"},
+      "voice.ptt": {"kind": "button", "at": "local transmit key"},
+      "voice.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "local microphone"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "encoder.display": {"format": "local_buffer", "period_ms": 100},
+      "tx.monitor": {"format": "transmit_event", "delivery": "event"},
+      "downlink.display": {"format": "received_display", "delivery": "event"},
+      "voice.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

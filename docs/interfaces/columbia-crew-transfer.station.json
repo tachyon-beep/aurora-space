@@ -1,0 +1,36 @@
+{
+  "interface_revision": "csm107-transfer-bench.1",
+  "run": "bench-eagle-return-01",
+  "catalog": {
+    "location": "columbia.cabin",
+    "profile": "Docked tunnel pressure, hatch access and intravehicular transfer",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "ecs.direct_o2": {"kind": "handwheel", "range": [0, 1], "at": "CM direct oxygen metering valve"},
+      "tunnel.vent": {"kind": "selector", "detents": ["LM_PRESS", "LM_CM_DELTA_P", "LM_TUNNEL_VENT", "OFF"], "at": "CM tunnel vent manifold"},
+      "hatch.equalize": {"kind": "selector", "detents": ["OPEN", "CLOSED"], "at": "CM forward hatch equalization valve"},
+      "hatch.gear": {"kind": "selector", "detents": ["L", "N", "U"], "at": "CM forward hatch actuator handle"},
+      "hatch.handle": {"kind": "crew_task", "at": "CM forward hatch ratcheting handle", "operations": ["STROKE"]},
+      "hatch.panel": {"kind": "crew_task", "at": "CM removable forward hatch", "operations": ["LIFT_IN", "STOW", "UNSTOW", "SEAT"]},
+      "ring.handle": {"kind": "crew_task", "at": "CM docking ring, individual latch", "operations": ["CYCLE_CLOSED"], "index_range": [1, 12]},
+      "lm.outer_dump": {"kind": "crew_task", "at": "tunnel face of LM overhead dump valve", "operations": ["PRESS", "RELEASE"]},
+      "lm.outer_handle": {"kind": "crew_task", "at": "tunnel face of LM overhead hatch latch", "operations": ["UNLATCH", "LATCH"]},
+      "probe.hardware": {"kind": "crew_task", "at": "Reachable face of the common probe", "operations": ["FREE_CONNECTIONS", "RELEASE_CAPTURE", "FOLD", "WITHDRAW", "RESTRAIN"]},
+      "drogue.hardware": {"kind": "crew_task", "at": "Reachable face of the common drogue", "operations": ["UNLOCK", "TURN_FREE", "WITHDRAW", "RESTRAIN"]},
+      "crew.look": {"kind": "crew_task", "at": "Local crew eye point", "operations": ["CABIN", "HATCH", "BORE", "STOWAGE", "RING"], "ring_index_range": [1, 12]},
+      "crew.move": {"kind": "crew_task", "at": "Handholds along the docking axis", "operations": ["TOWARD_CM", "TOWARD_LM", "HOLD"]},
+      "vhf.ptt": {"kind": "button", "at": "intervehicle VHF audio station"},
+      "vhf.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "intervehicle VHF audio station"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "cabin.pressure": {"format": "psia", "period_ms": 250},
+      "tunnel.delta_p": {"format": "psid", "period_ms": 250},
+      "ecs.o2_flow": {"format": "lb_per_hr", "period_ms": 500},
+      "crew.view": {"format": "crew_eye_image", "delivery": "event"},
+      "crew.contact": {"format": "crew_touch", "delivery": "event"},
+      "vhf.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

@@ -1,0 +1,29 @@
+{
+  "interface_revision": "csm107-optics-bench.1",
+  "run": "bench-a1-01",
+  "catalog": {
+    "location": "columbia.cabin",
+    "profile": "A1 landmark pass with configured attitude profile and powered P22 optics",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "optics.mode": {"kind": "selector", "detents": ["CMC", "MAN"], "at": "LEB panel 122"},
+      "optics.zero": {"kind": "selector", "detents": ["ZERO", "OFF"], "at": "LEB panel 122"},
+      "optics.coupling": {"kind": "selector", "detents": ["DIRECT", "RESOLVED"], "at": "LEB panel 122"},
+      "optics.speed": {"kind": "selector", "detents": ["LO", "MED", "HI"], "at": "LEB panel 122"},
+      "optics.telescope_trunnion": {"kind": "selector", "detents": ["ZERO_DEG", "OFFSET_25_DEG", "SLAVE_TO_SXT"], "at": "LEB panel 122"},
+      "optics.hand.horizontal": {"kind": "axis", "range": [-1, 1], "positive": "grip right", "at": "optics hand controller"},
+      "optics.hand.vertical": {"kind": "axis", "range": [-1, 1], "positive": "grip up", "at": "optics hand controller"},
+      "optics.mark": {"kind": "button", "at": "navigation station"},
+      "optics.mark_reject": {"kind": "button", "at": "navigation station"},
+      "nav.dsky.key": {"kind": "key", "keys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "PLUS", "MINUS", "VERB", "NOUN", "CLR", "PRO", "KEY_REL", "ENTR", "RSET"], "at": "navigation DSKY"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "sct.angle_counters": {"format": "counter_faces", "period_ms": 100},
+      "sct.eyepiece": {"format": "eye_image", "period_ms": 100},
+      "sxt.eyepiece": {"format": "eye_image", "period_ms": 100},
+      "nav.dsky.face": {"format": "dsky", "period_ms": 100}
+    }
+  },
+  "submission": null
+}

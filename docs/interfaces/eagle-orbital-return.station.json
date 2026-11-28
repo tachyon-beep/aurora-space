@@ -1,0 +1,46 @@
+{
+  "interface_revision": "lm5-return-bench.1",
+  "run": "bench-eagle-return-01",
+  "catalog": {
+    "location": "eagle.cabin",
+    "profile": "Surface P12 ascent, relative navigation, maneuvering and capture",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "dsky.key": {"kind": "key", "keys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "PLUS", "MINUS", "VERB", "NOUN", "CLR", "PRO", "KEY_REL", "ENTR", "RSET"], "at": "center"},
+      "mode.pgns": {"kind": "selector", "detents": ["OFF", "ATT_HOLD", "AUTO"], "at": "panel"},
+      "engine.arm": {"kind": "selector", "detents": ["OFF", "DES", "ASC"], "at": "panel"},
+      "engine.stop": {"kind": "latching_button", "positions": ["PUSH", "RESET"], "at": "cdr"},
+      "abort.stage": {"kind": "latching_button", "positions": ["PUSH", "RESET"], "at": "panel"},
+      "cdr.aca.roll": {"kind": "axis", "range": [-1, 1], "positive": "grip right", "at": "cdr"},
+      "cdr.aca.pitch": {"kind": "axis", "range": [-1, 1], "positive": "grip forward", "at": "cdr"},
+      "cdr.aca.yaw": {"kind": "axis", "range": [-1, 1], "positive": "twist right", "at": "cdr"},
+      "ed.master_arm": {"kind": "selector", "detents": ["OFF", "ON"], "at": "explosive devices panel"},
+      "engine.start": {"kind": "button", "at": "engine start pushbutton"},
+      "guid.control": {"kind": "selector", "detents": ["PGNS", "AGS"], "at": "guidance control"},
+      "mode.ags": {"kind": "selector", "detents": ["OFF", "ATT_HOLD", "AUTO"], "at": "mode control"},
+      "att.deadband": {"kind": "selector", "detents": ["MIN", "MAX"], "at": "attitude control"},
+      "deda.key": {"kind": "key", "keys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "PLUS", "MINUS", "CLR", "ENTR", "READOUT", "HOLD"], "at": "DEDA"},
+      "cdr.ttca.x": {"kind": "rocker", "positions": ["NEG", "CENTER", "POS"], "at": "translation hand controller, body X"},
+      "cdr.ttca.y": {"kind": "rocker", "positions": ["NEG", "CENTER", "POS"], "at": "translation hand controller, body Y"},
+      "cdr.ttca.z": {"kind": "rocker", "positions": ["NEG", "CENTER", "POS"], "at": "translation hand controller, body Z"},
+      "rr.mode": {"kind": "selector", "detents": ["LGC", "AUTO_TRACK", "SLEW"], "at": "rendezvous radar"},
+      "rr.slew": {"kind": "rocker", "positions": ["CENTER", "LEFT", "RIGHT", "UP", "DOWN"], "at": "radar manual slew"},
+      "vhf.ptt": {"kind": "button", "at": "intervehicle VHF audio station"},
+      "vhf.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "intervehicle VHF audio station"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "dsky.face": {"format": "dsky", "period_ms": 100},
+      "cdr.fdai": {"format": "attitude_face", "period_ms": 50},
+      "cdr.window": {"format": "eye_image", "period_ms": 100},
+      "lmp.window": {"format": "eye_image", "period_ms": 100},
+      "deda.face": {"format": "deda", "period_ms": 100},
+      "rr.no_track": {"format": "lamp", "period_ms": 50},
+      "rr.range_tape": {"format": "range_nm", "period_ms": 100},
+      "rr.rate_tape": {"format": "range_rate_ft_s", "period_ms": 100},
+      "overhead.window": {"format": "eye_image", "period_ms": 100},
+      "vhf.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

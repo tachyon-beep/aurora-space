@@ -1,0 +1,32 @@
+{
+  "interface_revision": "msfn-coast-entry-prep-bench.1",
+  "run": "bench-eagle-return-01",
+  "catalog": {
+    "location": "houston.control",
+    "profile": "Coast tracking, midcourse decisions, recovery coordination and entry PAD revisions",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "encoder.append": {"kind": "encoder_keys", "symbols": ["VERB", "NOUN", "ENTR", "CLR", "PLUS", "MINUS", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], "max_symbols": 32, "buffer_capacity": 512, "at": "ground load editor"},
+      "encoder.clear": {"kind": "button", "at": "ground load editor"},
+      "encoder.send": {"kind": "button", "at": "ground transmitter interface"},
+      "voice.ptt": {"kind": "button", "at": "local transmit key"},
+      "voice.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "local microphone"},
+      "route.uplink": {"kind": "selector", "detents": ["NONE", "A", "B"], "at": "ground circuit switch"},
+      "route.telemetry": {"kind": "selector", "detents": ["NONE", "A", "B"], "at": "ground circuit switch"},
+      "route.downvoice": {"kind": "selector", "detents": ["NONE", "A", "B"], "at": "ground circuit switch"},
+      "loop.ptt": {"kind": "button", "at": "terrestrial coordination loop"},
+      "loop.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "terrestrial coordination loop"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "encoder.display": {"format": "local_buffer", "period_ms": 100},
+      "tx.monitor": {"format": "transmit_event", "delivery": "event"},
+      "downlink.display": {"format": "received_display", "delivery": "event"},
+      "voice.rx": {"format": "received_audio", "delivery": "event"},
+      "telemetry.rx": {"format": "routed_frame", "delivery": "event"},
+      "loop.rx": {"format": "received_audio", "delivery": "event"},
+      "tracking.rx": {"format": "tracking_count", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

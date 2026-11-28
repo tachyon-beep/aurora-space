@@ -1,0 +1,27 @@
+{
+  "interface_revision": "msfn-site-bench.1",
+  "run": "bench-handover-01",
+  "catalog": {
+    "location": "msfn.site_b",
+    "profile": "Unified S-band ground terminal in a two-site lunar pass",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "antenna.track": {"kind": "selector", "detents": ["PROGRAM", "AUTO"], "at": "antenna drive"},
+      "antenna.az_trim": {"kind": "setting", "unit": "deg", "range": [-2, 2], "step": 0.1, "at": "program azimuth trim"},
+      "antenna.el_trim": {"kind": "setting", "unit": "deg", "range": [-2, 2], "step": 0.1, "at": "program elevation trim"},
+      "rx.mode": {"kind": "selector", "detents": ["STANDBY", "ACQUIRE"], "at": "receiver"},
+      "tx.carrier": {"kind": "selector", "detents": ["STANDBY", "RADIATE"], "at": "transmitter"},
+      "loop.ptt": {"kind": "button", "at": "terrestrial coordination loop"},
+      "loop.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "terrestrial coordination loop"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "antenna.encoders": {"format": "az_el_deg", "period_ms": 100},
+      "rx.panel": {"format": "receiver_face", "period_ms": 100},
+      "tx.power": {"format": "relative_power", "period_ms": 100},
+      "rx.frames": {"format": "frame_record", "delivery": "event"},
+      "loop.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

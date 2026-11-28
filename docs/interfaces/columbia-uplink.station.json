@@ -1,0 +1,21 @@
+{
+  "interface_revision": "csm107-udl-bench.1",
+  "run": "bench-columbia-load-01",
+  "catalog": {
+    "location": "columbia.cabin",
+    "profile": "Spacecraft controls for the ground load and independent voice readback",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "cm.up_tlm": {"kind": "selector", "detents": ["BLOCK", "ACCEPT"], "at": "CM up-telemetry selector"},
+      "main.dsky.key": {"kind": "key", "keys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "PLUS", "MINUS", "VERB", "NOUN", "CLR", "PRO", "KEY_REL", "ENTR", "RSET"], "at": "main DSKY"},
+      "voice.ptt": {"kind": "button", "at": "local transmit key"},
+      "voice.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "local microphone"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "main.dsky.face": {"format": "dsky", "period_ms": 100},
+      "voice.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

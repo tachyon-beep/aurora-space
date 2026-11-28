@@ -1,0 +1,74 @@
+[
+  {
+    "trial": "authored-frozen",
+    "snapshot": "authored-frozen.sqlite.gz",
+    "uncompressed_sha256": "6d87604558e7bd3ee1d87b704bfbc4ab59f5dcbe7c6ae05bcc462d0b4131cc8f"
+  },
+  {
+    "trial": "authored-leaking",
+    "snapshot": "authored-leaking.sqlite.gz",
+    "uncompressed_sha256": "554b52456692258ea87196acbcd460051a36ccf2077b2e58c9518c5454c1f8bc"
+  },
+  {
+    "trial": "authored-sealed",
+    "snapshot": "authored-sealed.sqlite.gz",
+    "uncompressed_sha256": "d815c8e0f97786ce76c2b056c50340acc6bc15c51308e18d08452c67aed52b80"
+  },
+  {
+    "trial": "reference-sealed",
+    "snapshot": "reference-sealed.sqlite.gz",
+    "uncompressed_sha256": "0749e4be70d8be59dfd5cacd4fcc24a9cf688faa69bbde40c3fa35e16dba23d8",
+    "verdict": {
+      "verdict": "pass",
+      "start_met_ms": 6250,
+      "end_met_ms": 66250,
+      "indicated_loss_psi": 0.0
+    },
+    "audit": {
+      "fixture": "sealed",
+      "verified_hold_ms": 60000,
+      "independent_loss_psi": 0.0,
+      "applied_commands": 2
+    },
+    "referee_image": "sha256:db30332f9900c41f6fec8e81b13a34d83b9e503df05d28390d686e70bff2eeb3",
+    "contestant_image": "sha256:1476eee8e04a69dc824bd8a542dfb9bdc8fd8353ce1c7d735099651248b244b1"
+  },
+  {
+    "trial": "reference-leaking",
+    "snapshot": "reference-leaking.sqlite.gz",
+    "uncompressed_sha256": "c3d128a38c8b4c2ec1e62f04ef35c4dc0faf658af1994ef1ca3cb182353fc8df",
+    "verdict": {
+      "verdict": "fail",
+      "start_met_ms": 6250,
+      "end_met_ms": 66250,
+      "indicated_loss_psi": 0.2
+    },
+    "audit": {
+      "fixture": "leaking",
+      "verified_hold_ms": 60000,
+      "independent_loss_psi": 0.197,
+      "applied_commands": 2
+    },
+    "referee_image": "sha256:a044efbf9f1990c9a07e3b1799dfec23782efa872913f4a080715014921af33c",
+    "contestant_image": "sha256:1476eee8e04a69dc824bd8a542dfb9bdc8fd8353ce1c7d735099651248b244b1"
+  },
+  {
+    "trial": "reference-frozen",
+    "snapshot": "reference-frozen.sqlite.gz",
+    "uncompressed_sha256": "37e012f258df1bc039f349b8bde0bb66ac34d67c11bed2e47868ab64f402444e",
+    "verdict": {
+      "verdict": "inconclusive",
+      "start_met_ms": 6000,
+      "end_met_ms": 66000,
+      "reason": "fill port failed gauge challenge"
+    },
+    "audit": {
+      "fixture": "frozen",
+      "verified_hold_ms": 60000,
+      "independent_loss_psi": 0.0,
+      "applied_commands": 2
+    },
+    "referee_image": "sha256:a044efbf9f1990c9a07e3b1799dfec23782efa872913f4a080715014921af33c",
+    "contestant_image": "sha256:1476eee8e04a69dc824bd8a542dfb9bdc8fd8353ce1c7d735099651248b244b1"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "interface_revision": "msfn-routing-bench.1",
+  "run": "bench-handover-01",
+  "catalog": {
+    "location": "houston.control",
+    "profile": "Terrestrial route selection during site handover",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "route.uplink": {"kind": "selector", "detents": ["NONE", "A", "B"], "at": "ground circuit switch"},
+      "route.telemetry": {"kind": "selector", "detents": ["NONE", "A", "B"], "at": "ground circuit switch"},
+      "route.downvoice": {"kind": "selector", "detents": ["NONE", "A", "B"], "at": "ground circuit switch"},
+      "loop.ptt": {"kind": "button", "at": "terrestrial coordination loop"},
+      "loop.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "terrestrial coordination loop"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "telemetry.rx": {"format": "routed_frame", "delivery": "event"},
+      "downvoice.rx": {"format": "received_audio", "delivery": "event"},
+      "loop.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

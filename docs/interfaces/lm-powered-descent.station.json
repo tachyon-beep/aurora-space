@@ -1,0 +1,43 @@
+{
+  "interface_revision": "lm5-descent-bench.1",
+  "run": "bench-descent-01",
+  "catalog": {
+    "location": "eagle.cabin",
+    "profile": "Configured primary-guidance descent from the P63 ignition prompt through engine cutoff",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "dsky.key": {"kind": "key", "keys": ["0","1","2","3","4","5","6","7","8","9","PLUS","MINUS","VERB","NOUN","CLR","PRO","KEY_REL","ENTR","RSET"], "at": "center"},
+      "mode.pgns": {"kind": "selector", "detents": ["OFF","ATT_HOLD","AUTO"], "at": "panel"},
+      "engine.arm": {"kind": "selector", "detents": ["OFF","DES","ASC"], "at": "panel"},
+      "engine.stop": {"kind": "latching_button", "positions": ["PUSH","RESET"], "at": "cdr"},
+      "engine.command_override": {"kind": "selector", "detents": ["OFF","ON"], "at": "panel"},
+      "abort": {"kind": "latching_button", "positions": ["PUSH","RESET"], "at": "panel"},
+      "abort.stage": {"kind": "latching_button", "positions": ["PUSH","RESET"], "at": "panel"},
+      "thrust.control": {"kind": "selector", "detents": ["AUTO","MAN"], "at": "panel"},
+      "thrust.manual_station": {"kind": "selector", "detents": ["CDR","LMP"], "at": "panel"},
+      "cdr.ttca.throttle": {"kind": "lever", "range": [0,1], "positive": "toward maximum lever travel", "at": "cdr"},
+      "lmp.ttca.throttle": {"kind": "lever", "range": [0,1], "positive": "toward maximum lever travel", "at": "lmp"},
+      "cdr.aca.pitch": {"kind": "axis", "range": [-1,1], "positive": "grip forward", "at": "cdr"},
+      "cdr.aca.roll": {"kind": "axis", "range": [-1,1], "positive": "grip right", "at": "cdr"},
+      "cdr.aca.yaw": {"kind": "axis", "range": [-1,1], "positive": "twist right", "at": "cdr"},
+      "cdr.rod": {"kind": "rocker", "positions": ["UP","CENTER","DOWN"], "at": "cdr"},
+      "display.mode_select": {"kind": "selector", "detents": ["LDG_RADAR","PGNS","AGS"], "at": "panel"},
+      "display.xpointer_scale": {"kind": "selector", "detents": ["HI_MULT","LO_MULT"], "at": "panel"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "dsky.face": {"format": "dsky", "period_ms": 100},
+      "cdr.fdai": {"format": "attitude_face", "period_ms": 50},
+      "display.altitude": {"format": "tape_ft", "period_ms": 100},
+      "display.altitude_rate": {"format": "tape_ft_s_up", "period_ms": 100},
+      "display.xpointer": {"format": "crosspointer", "period_ms": 100},
+      "display.thrust": {"format": "twin_pointer_pct", "period_ms": 100},
+      "display.propellant": {"format": "paired_dials_pct", "period_ms": 500},
+      "panel.des_qty": {"format": "lamp", "period_ms": 50},
+      "panel.lunar_contact": {"format": "lamp", "period_ms": 50},
+      "cdr.window": {"format": "eye_image", "period_ms": 100},
+      "lmp.window": {"format": "eye_image", "period_ms": 100}
+    }
+  },
+  "submission": null
+}

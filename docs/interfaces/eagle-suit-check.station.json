@@ -1,0 +1,32 @@
+{
+  "interface_revision": "lm5-emu-bench.1",
+  "run": "bench-surface-check-01",
+  "catalog": {
+    "location": "eagle.cabin",
+    "profile": "Two fitted pressure garments and separate PLSS packs during the pre-egress partial depressurization check",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "cabin.forward_dump": {"kind": "selector", "detents": ["AUTO", "DUMP", "CLOSE"], "at": "forward hatch relief/dump valve"},
+      "pack_a.primary_o2": {"kind": "selector", "detents": ["OFF", "ON"], "at": "PLSS oxygen shutoff"},
+      "pack_a.fan": {"kind": "selector", "detents": ["OFF", "ON"], "at": "chest remote control unit"},
+      "pack_a.pump": {"kind": "selector", "detents": ["OFF", "ON"], "at": "chest remote control unit"},
+      "pack_b.primary_o2": {"kind": "selector", "detents": ["OFF", "ON"], "at": "PLSS oxygen shutoff"},
+      "pack_b.fan": {"kind": "selector", "detents": ["OFF", "ON"], "at": "chest remote control unit"},
+      "pack_b.pump": {"kind": "selector", "detents": ["OFF", "ON"], "at": "chest remote control unit"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "cabin.pressure": {"format": "psia", "period_ms": 250},
+      "ecs.suit_circuit_pressure": {"format": "psia", "period_ms": 250},
+      "pack_a.cuff_pressure": {"format": "psid", "period_ms": 250},
+      "pack_a.oxygen_qty": {"format": "scale_pct", "period_ms": 500},
+      "pack_a.rcu_flags": {"format": "flag_faces", "period_ms": 250},
+      "pack_a.warning_tone": {"format": "tone_audible", "period_ms": 100},
+      "pack_b.cuff_pressure": {"format": "psid", "period_ms": 250},
+      "pack_b.oxygen_qty": {"format": "scale_pct", "period_ms": 500},
+      "pack_b.rcu_flags": {"format": "flag_faces", "period_ms": 250},
+      "pack_b.warning_tone": {"format": "tone_audible", "period_ms": 100}
+    }
+  },
+  "submission": null
+}

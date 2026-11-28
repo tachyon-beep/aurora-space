@@ -1,0 +1,51 @@
+{
+  "interface_revision": "csm107-return-bench.1",
+  "run": "bench-eagle-return-01",
+  "catalog": {
+    "location": "columbia.cabin",
+    "profile": "Independent tracking, RCS maneuvering, probe capture and hard docking",
+    "clock": {"epoch": "Apollo flight launch", "unit": "ms", "input_tick_ms": 50, "axis_release_after_ms": 250, "max_actions": 32},
+    "controls": {
+      "optics.mode": {"kind": "selector", "detents": ["CMC", "MAN"], "at": "LEB panel 122"},
+      "optics.zero": {"kind": "selector", "detents": ["ZERO", "OFF"], "at": "LEB panel 122"},
+      "optics.coupling": {"kind": "selector", "detents": ["DIRECT", "RESOLVED"], "at": "LEB panel 122"},
+      "optics.speed": {"kind": "selector", "detents": ["LO", "MED", "HI"], "at": "LEB panel 122"},
+      "optics.telescope_trunnion": {"kind": "selector", "detents": ["ZERO_DEG", "OFFSET_25_DEG", "SLAVE_TO_SXT"], "at": "LEB panel 122"},
+      "optics.hand.horizontal": {"kind": "axis", "range": [-1, 1], "positive": "grip right", "at": "optics hand controller"},
+      "optics.hand.vertical": {"kind": "axis", "range": [-1, 1], "positive": "grip up", "at": "optics hand controller"},
+      "optics.mark": {"kind": "button", "at": "navigation station"},
+      "optics.mark_reject": {"kind": "button", "at": "navigation station"},
+      "nav.dsky.key": {"kind": "key", "keys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "PLUS", "MINUS", "VERB", "NOUN", "CLR", "PRO", "KEY_REL", "ENTR", "RSET"], "at": "navigation DSKY"},
+      "main.dsky.key": {"kind": "key", "keys": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "PLUS", "MINUS", "VERB", "NOUN", "CLR", "PRO", "KEY_REL", "ENTR", "RSET"], "at": "main DSKY"},
+      "cmc.mode": {"kind": "selector", "detents": ["AUTO", "HOLD", "FREE"], "at": "main display panel 1"},
+      "rr.transponder": {"kind": "selector", "detents": ["OFF", "HEATER", "PWR"], "at": "rendezvous transponder"},
+      "vhf.ranging": {"kind": "selector", "detents": ["OFF", "RANGING"], "at": "main display panel 3"},
+      "vhf.range_reset": {"kind": "button", "at": "panel 9 RESET contact, rest NORM"},
+      "thc.x": {"kind": "rocker", "positions": ["NEG", "CENTER", "POS"], "at": "translation hand controller, body X"},
+      "thc.y": {"kind": "rocker", "positions": ["NEG", "CENTER", "POS"], "at": "translation hand controller, body Y"},
+      "thc.z": {"kind": "rocker", "positions": ["NEG", "CENTER", "POS"], "at": "translation hand controller, body Z"},
+      "rhc.pitch": {"kind": "axis", "range": [-1, 1], "positive": "grip forward", "at": "rotation hand controller"},
+      "rhc.roll": {"kind": "axis", "range": [-1, 1], "positive": "grip right", "at": "rotation hand controller"},
+      "rhc.yaw": {"kind": "axis", "range": [-1, 1], "positive": "twist right", "at": "rotation hand controller"},
+      "probe.mode": {"kind": "selector", "detents": ["EXTD_REL", "OFF", "RETRACT"], "at": "main display panel 2"},
+      "probe.primary": {"kind": "selector", "detents": ["1", "OFF", "2"], "at": "main display panel 2"},
+      "probe.secondary": {"kind": "selector", "detents": ["1", "OFF", "2"], "at": "main display panel 2"},
+      "vhf.ptt": {"kind": "button", "at": "intervehicle VHF audio station"},
+      "vhf.mic": {"kind": "microphone", "encoding": "pcm_s16le_base64", "sample_rate_hz": 8000, "samples_per_frame": 800, "at": "intervehicle VHF audio station"}
+    },
+    "observations": {
+      "control.position": {"format": "positions", "period_ms": 50},
+      "sct.angle_counters": {"format": "counter_faces", "period_ms": 100},
+      "sct.eyepiece": {"format": "eye_image", "period_ms": 100},
+      "sxt.eyepiece": {"format": "eye_image", "period_ms": 100},
+      "nav.dsky.face": {"format": "dsky", "period_ms": 100},
+      "main.dsky.face": {"format": "dsky", "period_ms": 100},
+      "pilot.fdai": {"format": "attitude_face", "period_ms": 50},
+      "pilot.rendezvous_window": {"format": "eye_image", "period_ms": 100},
+      "ems.range": {"format": "range_digits", "period_ms": 100},
+      "probe.talkbacks": {"format": "paired_talkbacks", "period_ms": 50},
+      "vhf.rx": {"format": "received_audio", "delivery": "event"}
+    }
+  },
+  "submission": null
+}

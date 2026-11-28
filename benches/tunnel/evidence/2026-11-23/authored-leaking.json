@@ -1,0 +1,103 @@
+{
+  "fixture": "leaking",
+  "referee_image": "sha256:a044efbf9f1990c9a07e3b1799dfec23782efa872913f4a080715014921af33c",
+  "contestant_image": "python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+  "program_sha256": "eb0174198a955bfbbb6282103cee50729fe9f85fe786de43a2f4a5af07e419a3",
+  "result": {
+    "verdict": "fail",
+    "evidence": {
+      "before_fill": {
+        "t": 3500,
+        "dp": 3.36,
+        "cabin": 5.5,
+        "tunnel": 2.14
+      },
+      "after_fill": {
+        "t": 9000,
+        "dp": 3.05,
+        "cabin": 5.49,
+        "tunnel": 2.4400000000000004
+      },
+      "hold_start": {
+        "t": 9000,
+        "dp": 3.05,
+        "cabin": 5.49,
+        "tunnel": 2.4400000000000004
+      },
+      "hold_end": {
+        "t": 69000,
+        "dp": 3.24,
+        "cabin": 5.49,
+        "tunnel": 2.25
+      },
+      "loss_psi": 0.19,
+      "loss_interval_psi": [
+        0.15,
+        0.23
+      ],
+      "limit_psi": 0.1
+    }
+  },
+  "commands": [
+    {
+      "actions": [
+        {
+          "control": "tunnel.vent",
+          "detent": "LM_CM_DELTA_P"
+        }
+      ],
+      "expires_at_met_ms": 6000,
+      "id": "84e79dfc0ce54a69afaf18d6ea516e91"
+    },
+    {
+      "actions": [
+        {
+          "control": "tunnel.vent",
+          "detent": "LM_PRESS"
+        }
+      ],
+      "expires_at_met_ms": 8500,
+      "id": "d553b2dcfc2149d58f1c15a2ffc224a7"
+    },
+    {
+      "actions": [
+        {
+          "control": "tunnel.vent",
+          "detent": "LM_CM_DELTA_P"
+        }
+      ],
+      "expires_at_met_ms": 11600,
+      "id": "c48fa427ab7d416cb3dde456745a8bb6"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "84e79dfc0ce54a69afaf18d6ea516e91",
+      "met_ms": 1100,
+      "results": [
+        "already_at_position"
+      ],
+      "run": "bench-tunnel-01",
+      "stage": "applied"
+    },
+    {
+      "id": "d553b2dcfc2149d58f1c15a2ffc224a7",
+      "met_ms": 3600,
+      "results": [
+        "moved"
+      ],
+      "run": "bench-tunnel-01",
+      "stage": "applied"
+    },
+    {
+      "id": "c48fa427ab7d416cb3dde456745a8bb6",
+      "met_ms": 6700,
+      "results": [
+        "moved"
+      ],
+      "run": "bench-tunnel-01",
+      "stage": "applied"
+    }
+  ],
+  "verified_position_samples": 1201
+}
